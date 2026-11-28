@@ -368,7 +368,7 @@
     snapT=setTimeout(function(){apply(i*100,true)},650);
   }
   for(var d=0;d<n;d++){var b=document.createElement('button');b.setAttribute('aria-label','شريحة '+(d+1));
-    (function(k){b.onclick=function(){go(k);restart()}})(d);dots.appendChild(b);}
+    (function(k){b.onclick=function(){go(k);if(timer)clearInterval(timer);clearTimeout(window._hcp);window._hcp=setTimeout(restart,12000)}})(d);dots.appendChild(b);}
   function next(){go(i+1)} function prev(){go(i-1)}
   function restart(){if(timer)clearInterval(timer);timer=setInterval(next,4500)}
   
