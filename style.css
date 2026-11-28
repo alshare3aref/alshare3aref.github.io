@@ -237,3 +237,13 @@ section{margin:40px 0}
   .topbar-in{justify-content:center;text-align:center}
   .article{padding:20px 18px 24px;margin:22px auto}
 }
+
+.site-footer{text-align:right;padding:34px 0 18px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.foot-col h4{color:#fff;font-size:16px;margin-bottom:10px}
+.foot-col a{display:block;color:#aebadb;padding:3px 0;font-size:14px}
+.foot-col a:hover{color:var(--gold)}
+.foot-logo{height:56px;width:auto;margin-bottom:8px}
+.foot-brand p{color:#aebadb;font-size:14px;max-width:320px}
+.foot-copy{margin-top:24px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:13px}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
