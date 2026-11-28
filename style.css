@@ -472,3 +472,12 @@ section{margin:40px 0}
 .mk-sl small{font-size:11px;color:#a9b9dc;line-height:1.7}
 .mk-sl{padding-bottom:54px;gap:10px}
 @media(max-width:560px){.mk-sl{padding:14px 14px 50px;gap:8px}.mk-grid span{padding:8px 10px}.mk-grid b{font-size:21px}.mk-sl strong{font-size:21px}}
+
+/* markets fade lines under the ticker (text only) */
+.mq{position:relative;height:42px;overflow:hidden;background:none;border:0}
+.mq-i{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;opacity:0;animation:mqf 12s ease-in-out infinite;color:var(--navy);text-decoration:none;padding:0 10px;text-align:center}
+.mq-v{font-size:14px;font-weight:700;white-space:nowrap}
+.mq-v b{color:var(--gold-d);font-size:15px}
+.mq-s{font-size:10.5px;color:#8f95a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@keyframes mqf{0%{opacity:0}8%{opacity:1}42%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mq-i{animation:none}.mq-i:first-child{opacity:1}}
