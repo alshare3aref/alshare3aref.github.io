@@ -233,3 +233,4 @@ section{margin:44px 0}
 .related-box .card-body{padding:14px 14px 16px}
 .related-box .card-body h3{font-size:15.5px}
 @media(max-width:640px){.topbar-in{justify-content:center;text-align:center}}
+.hc-track{will-change:transform}
