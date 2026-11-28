@@ -260,3 +260,16 @@ section{margin:40px 0}
 .hc-dots button{border-color:#fff;background:rgba(255,255,255,.35)}
 .hc-dots button.on{background:var(--gold);border-color:var(--gold)}
 @media(max-width:700px){.hc-slide{height:auto;aspect-ratio:1200/560}.hc-btn{width:32px;height:32px;font-size:18px}}
+
+/* slim topbar */
+.topbar-in{flex-wrap:nowrap;gap:10px;padding:5px 18px;font-size:12.5px;justify-content:space-between;white-space:nowrap}
+.tb-date{color:#c9d3ee;font-weight:600}
+.tb-sep{opacity:.5}
+.tb-chip{background:rgba(255,255,255,.1);color:#ffd77a;font-weight:700;border-radius:999px;padding:2px 12px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tb-chip:hover{background:rgba(255,255,255,.18)}
+.tb-fb-ico{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#3a2500;flex:0 0 auto}
+.hc-btn{display:none!important}
+@media(max-width:700px){
+  .topbar-in{justify-content:space-between;text-align:right;padding:5px 12px;gap:8px;font-size:12px}
+  .tb-more{display:none}
+}

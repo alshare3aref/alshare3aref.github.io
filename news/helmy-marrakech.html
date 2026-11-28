@@ -20,14 +20,14 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"حلمي يغيب عن عرض «أضعف خلقه» بمراكش وهند صبري: «قلبنا مع مصر»","datePublished":"2026-11-28T09:30:00+02:00","inLanguage":"ar","author":{"@type":"Organization","name":"الشارع عارف","url":"https://alshare3aref.github.io/"},"publisher":{"@type":"Organization","name":"الشارع عارف","logo":{"@type":"ImageObject","url":"https://alshare3aref.github.io/img/logo.png?v=5"}},"mainEntityOfPage":"https://alshare3aref.github.io/news/helmy-marrakech.html"}
 </script>
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body>
 <div class="topbar">
   <div class="wrap topbar-in">
-    <span class="tb-item tb-date">السبت 28 نوفمبر 2026</span>
-    <a class="tb-item tb-weather" href="/#weather">طقس القاهرة: أجواء باردة ومنخفض جوي من الاثنين</a>
-    <a class="tb-item tb-fb" href="https://www.facebook.com/profile.php?id=61596905795752" rel="noopener">تابعنا على فيسبوك</a>
+    <span class="tb-item tb-date"><span id="tbDate">السبت 28 نوفمبر 2026</span> <span class="tb-sep">·</span> <span id="tbTime"></span></span>
+    <a class="tb-chip" href="/#weather" aria-label="طقس القاهرة">🌥 القاهرة: أجواء باردة <span class="tb-more">ومنخفض جوي من الاثنين</span></a>
+    <a class="tb-fb-ico" href="https://www.facebook.com/profile.php?id=61596905795752" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
   </div>
 </div>
 <header class="site-header">
@@ -122,5 +122,6 @@
 if(b&&n){b.onclick=function(e){e.stopPropagation();n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))};}
 if(mb&&mm){mb.onclick=function(e){e.stopPropagation();mm.classList.toggle('open');mb.setAttribute('aria-expanded',mm.classList.contains('open'));};document.addEventListener('click',function(){mm.classList.remove('open');if(mb)mb.setAttribute('aria-expanded','false');});}
 })();</script>
+<script>(function(){var t=document.getElementById('tbTime');if(!t)return;function u(){try{t.textContent=new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'})}catch(e){}}u();setInterval(u,30000)})();</script>
 </body>
 </html>
