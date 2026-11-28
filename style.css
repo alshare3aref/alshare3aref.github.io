@@ -283,3 +283,16 @@ section{margin:40px 0}
 .pic .credit a{color:var(--gold-d);border-bottom:1px dotted var(--gold-d)}
 .pic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .pic-grid .pic{margin:0}
+
+/* markets */
+.mk td:first-child{font-weight:700;color:var(--navy)}
+.mk .code{color:var(--muted);font-size:12px;font-weight:600;margin-inline-start:4px}
+.mk td,.mk th{white-space:nowrap}
+.mk-strip{background:#fff;border-bottom:1px solid var(--line)}
+.mk-in{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:8px 18px;scrollbar-width:none}
+.mk-in::-webkit-scrollbar{display:none}
+.mk-chip{display:flex;gap:6px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap;flex:0 0 auto}
+.mk-chip span{color:var(--muted);font-weight:600}
+.mk-chip b{color:var(--navy);font-weight:800}
+.mk-more{margin-inline-start:auto;font-size:12.5px;font-weight:800;color:var(--gold-d);white-space:nowrap;flex:0 0 auto}
+.mk-more small{color:var(--muted);font-weight:600;font-size:11px}
