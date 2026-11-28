@@ -301,7 +301,7 @@ section{margin:40px 0}
 .hc-track{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
 .hc-dots button{width:9px;height:9px;transition:width .3s,background .3s;border-radius:999px}
 .hc-dots button.on{width:30px;background:rgba(255,255,255,.35);position:relative;overflow:hidden;border-color:var(--gold)}
-.hc-dots button.on::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:right center;animation:hcprog 4.5s linear forwards}
+.hc-dots button.on::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:right center;animation:hcprog 4s linear forwards}
 .hero-carousel:hover .hc-dots button.on::after{animation-play-state:paused}
 @keyframes hcprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hc-slide .hc-img{transition:transform 6s ease-out;transform:scale(1.04)}
