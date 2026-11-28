@@ -398,7 +398,8 @@
     sx=null;
     var m=track.style.transform.match(/translateX\((-?[0-9.]+)%\)/);
     var raw=m?parseFloat(m[1]):i*100;
-    var target=Math.round(raw/100);
+    var base=i*100,target=i;
+    if(raw>base+18)target=i+1;else if(raw<base-18)target=i-1;
     target=Math.max(0,Math.min(n-1,target));
     go(target);restart();
     setTimeout(function(){moved=false},50);
