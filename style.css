@@ -491,4 +491,4 @@ section{margin:40px 0}
 @media(max-width:600px){.vgrid .vcard{flex:0 0 calc(50% - 7px)}.vstrip .vcard{flex-basis:46%}}
 .vstory{max-width:270px;margin:12px auto}
 .hc-dots button.on::after{animation-duration:3s !important}
-.hc-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:2px 10px;border-radius:999px;direction:ltr}
+.hc-dots{gap:4px}.hc-dots button{width:6px;height:6px}.hc-dots button.on{width:16px}
