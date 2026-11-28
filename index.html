@@ -361,9 +361,18 @@
 (function(){
   var track=document.getElementById('hcTrack'),box=document.getElementById('heroCarousel'),dots=document.getElementById('hcDots');
   if(!track)return;
-  var slides=track.children,n=slides.length,i=0,timer=null;
-  function go(k){i=(k+n)%n;track.style.transform='translateX('+(i*100)+'%)';
-    for(var d=0;d<dots.children.length;d++)dots.children[d].className=d===i?'on':'';}
+  var slides=track.children,n=slides.length,i=0,timer=null,snapT=null;
+  function apply(pct,animate){
+    if(animate){track.style.transition=''}else{track.style.transition='none'}
+    track.style.transform='translateX('+pct+'%)';
+  }
+  function go(k){
+    i=Math.max(0,Math.min(n-1,((k%n)+n)%n));
+    apply(i*100,true);
+    for(var d=0;d<dots.children.length;d++)dots.children[d].className=d===i?'on':'';
+    if(snapT)clearTimeout(snapT);
+    snapT=setTimeout(function(){apply(i*100,true)},650);
+  }
   for(var d=0;d<n;d++){var b=document.createElement('button');b.setAttribute('aria-label','شريحة '+(d+1));
     (function(k){b.onclick=function(){go(k);restart()}})(d);dots.appendChild(b);}
   function next(){go(i+1)} function prev(){go(i-1)}
@@ -371,13 +380,36 @@
   document.querySelector('.hc-next').onclick=function(){next();restart()};
   document.querySelector('.hc-prev').onclick=function(){prev();restart()};
   box.addEventListener('mouseenter',function(){if(timer)clearInterval(timer)});
-  box.addEventListener('mouseleave',restart);
-  var sx=null,dx=0,moved=false;
-  track.addEventListener('pointerdown',function(e){sx=e.clientX;dx=0;moved=false;track.style.transition='none';if(timer)clearInterval(timer);track.setPointerCapture(e.pointerId)});
-  track.addEventListener('pointermove',function(e){if(sx===null)return;dx=e.clientX-sx;if(Math.abs(dx)>8)moved=true;track.style.transform='translateX('+((i*100)+(dx/track.offsetWidth*100))+'%)'});
-  function end(){if(sx===null)return;track.style.transition='';if(dx>50)next();else if(dx<-50)prev();else go(i);sx=null;restart();setTimeout(function(){moved=false},50)}
-  track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);
+  box.addEventListener('mouseleave',function(){if(sx===null)restart()});
+  var sx=null,cur=0,moved=false;
+  function start(e){sx=e.clientX;cur=i*100;moved=false;apply(cur,false);if(timer)clearInterval(timer);try{track.setPointerCapture(e.pointerId)}catch(_){}}
+  function move(e){
+    if(sx===null)return;
+    var dx=e.clientX-sx;
+    if(Math.abs(dx)>8)moved=true;
+    /* RTL: next slide sits to the LEFT, so a leftward swipe RAISES translateX */
+    var raw=cur-(dx/track.offsetWidth*100);
+    var max=(n-1)*100;
+    if(raw<0)raw=raw*0.25; else if(raw>max)raw=max+(raw-max)*0.25;
+    apply(raw,false);
+  }
+  function end(e){
+    if(sx===null)return;
+    sx=null;
+    var m=track.style.transform.match(/translateX\((-?[0-9.]+)%\)/);
+    var raw=m?parseFloat(m[1]):i*100;
+    var target=Math.round(raw/100);
+    target=Math.max(0,Math.min(n-1,target));
+    go(target);restart();
+    setTimeout(function(){moved=false},50);
+  }
+  track.addEventListener('pointerdown',start);
+  track.addEventListener('pointermove',move);
+  track.addEventListener('pointerup',end);
+  track.addEventListener('pointercancel',end);
+  track.addEventListener('lostpointercapture',end);
   track.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
+  window.addEventListener('resize',function(){apply(i*100,false)});
   go(0);restart();
 })();
 </script>
