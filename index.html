@@ -87,10 +87,10 @@
               <img class="hc-img" src="/img/card-ahly-coach.jpg" alt="كارت متابعة ملف مدرب الأهلي">
             </div>
       </div>
+      </div>
       <button class="hc-btn hc-next" aria-label="التالي">‹</button>
       <button class="hc-btn hc-prev" aria-label="السابق">›</button>
       <div class="hc-dots" id="hcDots"></div>
-      </div>
     </div>
   </section>
 
@@ -361,7 +361,7 @@
 (function(){
   var track=document.getElementById('hcTrack'),box=document.getElementById('heroCarousel'),dots=document.getElementById('hcDots');
   if(!track)return;
-  var slides=track.children,n=slides.length,i=0,timer=null,snapT=null;
+  var slides=track.querySelectorAll('.hc-slide'),n=slides.length,i=0,timer=null,snapT=null;
   function apply(pct,animate){
     if(animate){track.style.transition=''}else{track.style.transition='none'}
     track.style.transform='translateX('+pct+'%)';
