@@ -200,9 +200,9 @@ section{margin:40px 0}
 .article-meta{color:var(--muted);font-size:14px;margin-bottom:20px}
 .article-body p{margin:14px 0;color:#22355c;font-size:17px}
 .article-img{width:100%;border-radius:12px;margin:18px 0;border:1px solid var(--line)}
-.sourcebox{background:var(--gold-bg);border:1px solid rgba(169,116,8,.35);border-radius:12px;padding:16px 18px;margin:22px 0;font-size:15px;color:#6b5205}
-.sourcebox b{color:var(--gold-d)}
-.sourcebox a{color:var(--navy);border-bottom:1px dotted var(--gold-d);font-weight:700}
+.sourcebox{background:transparent;border:0;border-top:1px solid #eceef2;border-radius:0;padding:8px 0 0;margin:18px 0;font-size:12px;color:#8f95a0}
+.sourcebox b{color:#8f95a0;font-weight:600}
+.sourcebox a{color:#8f95a0;border-bottom:1px dotted #b5bac3;font-weight:400}
 .back{display:inline-block;margin:26px 0 0;color:var(--gold-d);font-weight:700}
 .crumb{font-size:13.5px;color:var(--muted);margin-bottom:14px}
 .crumb a{color:var(--gold-d)}
