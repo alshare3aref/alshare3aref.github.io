@@ -492,3 +492,6 @@ section{margin:40px 0}
 .vstory{max-width:270px;margin:12px auto}
 .hc-dots button.on::after{animation-duration:3s !important}
 .hc-dots{gap:4px}.hc-dots button{width:6px;height:6px}.hc-dots button.on{width:16px}
+.hd-logo img,.fband img,.banner-in img{border-radius:8px}
+.hd-logo img{height:50px}
+@media(min-width:768px){.hd-logo img{height:66px}}
