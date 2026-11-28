@@ -252,3 +252,11 @@ section{margin:40px 0}
   .nav-more-menu.open{display:flex}
   .nav-more-menu a{border-bottom:none;border-radius:8px}
 }
+
+/* compact image-only carousel */
+.hero-carousel{border-radius:16px;box-shadow:0 8px 28px rgba(13,33,73,.12);border:1px solid var(--line);background:#0d2149}
+.hc-slide{display:block;flex:0 0 100%;min-width:100%;height:340px;overflow:hidden}
+.hc-slide .hc-img{width:100%;height:100%;max-height:none;margin:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:center 45%;-webkit-user-drag:none;user-select:none}
+.hc-dots button{border-color:#fff;background:rgba(255,255,255,.35)}
+.hc-dots button.on{background:var(--gold);border-color:var(--gold)}
+@media(max-width:700px){.hc-slide{height:auto;aspect-ratio:1200/560}.hc-btn{width:32px;height:32px;font-size:18px}}
