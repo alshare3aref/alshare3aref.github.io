@@ -524,3 +524,4 @@ section{margin:40px 0}
 .mtable.rk td:last-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;background:var(--gold-bg);color:var(--navy);font-weight:900;font-size:17px;text-align:center;width:64px}
 .mtable.rk tr:nth-child(2) td:first-child,.mtable.rk tr:nth-child(3) td:first-child,.mtable.rk tr:nth-child(4) td:first-child{background:var(--gold);color:#3a2500;font-weight:900}
 .mtable.rk tr:nth-child(n+5) td:first-child{color:#6b7690}
+.mc-min{font-style:normal;font-weight:900;margin-right:2px}
