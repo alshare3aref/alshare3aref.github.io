@@ -537,3 +537,5 @@ section{margin:40px 0}
 .tsl-dots{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
 .tsl-dots button{width:10px;height:10px;border-radius:50%;border:none;background:#cfd6e4;padding:0;cursor:pointer;transition:all .2s}
 .tsl-dots button.on{background:var(--gold);width:26px;border-radius:6px}
+.mtable.rk td.g:first-child{background:var(--gold)!important;color:#3a2500!important;font-weight:900}
+.mtable.rk tr td:first-child:not(.g){background:var(--card)!important;color:#6b7690!important}
