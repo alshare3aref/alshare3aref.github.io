@@ -33,5 +33,11 @@ function refresh(){
     tick();
   }).catch(function(){});
 }
-tick();setInterval(tick,1000);setInterval(refresh,30000);
+function wx(){fetch('/weather.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  document.querySelectorAll('.wx-upd').forEach(function(e){e.textContent=j.stamp;});
+  document.querySelectorAll('.wxh-s').forEach(function(e){e.textContent=j.short;});
+  document.querySelectorAll('.wxh-t,.wxc-s').forEach(function(e){e.textContent=j.temp_main;});
+  document.querySelectorAll('.wxc-t,.wx-title').forEach(function(e){e.textContent=j.title;});
+}).catch(function(){});}
+tick();setInterval(tick,1000);setInterval(refresh,30000);setInterval(wx,60000);
 })();

@@ -525,3 +525,8 @@ section{margin:40px 0}
 .mtable.rk tr:nth-child(2) td:first-child,.mtable.rk tr:nth-child(3) td:first-child,.mtable.rk tr:nth-child(4) td:first-child{background:var(--gold);color:#3a2500;font-weight:900}
 .mtable.rk tr:nth-child(n+5) td:first-child{color:#6b7690}
 .mc-min{font-style:normal;font-weight:900;margin-right:2px}
+.wx-card{display:flex;flex-direction:column;gap:8px;background:linear-gradient(135deg,#0d2149,#1b3a7a);color:#fff;border-radius:16px;padding:20px;border:1px solid rgba(245,183,51,.5);box-shadow:0 6px 20px rgba(13,33,73,.12)}
+.wx-card small{color:var(--gold);font-weight:800;font-size:14px}.wx-card b{font-size:21px;line-height:1.5;font-weight:900}.wx-card .wxc-s{font-size:17px;font-weight:700;color:#ffe3a1}.wx-card em{font-style:normal;font-size:13px;color:#b9c4dc}
+.wx-card.big{margin:14px 0}.wx-card.big b{font-size:22px}
+.wx-b small i{font-style:normal}
+.wx-card i,.wx-b i{font-style:normal}
