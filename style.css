@@ -530,3 +530,10 @@ section{margin:40px 0}
 .wx-card.big{margin:14px 0}.wx-card.big b{font-size:22px}
 .wx-b small i{font-style:normal}
 .wx-card i,.wx-b i{font-style:normal}
+.tslider{position:relative}
+.tsl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.tsl-track::-webkit-scrollbar{display:none}
+.tsl{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.tsl-dots{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tsl-dots button{width:10px;height:10px;border-radius:50%;border:none;background:#cfd6e4;padding:0;cursor:pointer;transition:all .2s}
+.tsl-dots button.on{background:var(--gold);width:26px;border-radius:6px}
