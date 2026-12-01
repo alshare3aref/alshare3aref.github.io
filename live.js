@@ -6,8 +6,8 @@ function tick(){
     var el=c.querySelector('.mc-min'); if(!el) return;
     var ph=c.dataset.phase, m=parseInt(c.dataset.min,10), a=Date.parse(c.dataset.asof);
     if(isNaN(m)||isNaN(a)||!ph){el.textContent='';return;}
-    if(ph==='HT'){el.textContent=' استراحة';return;}
-    var v=m+Math.floor((Date.now()-a)/60000), cap=CAP[ph]||90;
+    var el_=Date.now()-a; if(ph==='HT'){el.textContent=el_>18*60000?'':' استراحة';return;}
+    var v=m+Math.floor(Math.min(el_,20*60000)/60000), cap=CAP[ph]||90;
     el.textContent=v>cap?(" "+cap+"+"+"'"):(" "+v+"'");
   });
 }
