@@ -517,3 +517,10 @@ section{margin:40px 0}
 .mc-kick{background:var(--gold-bg);color:var(--gold-d);font-weight:900;font-size:17px;border-radius:10px;padding:5px 12px;min-width:74px;text-align:center;white-space:nowrap}
 .mc-note{margin-top:9px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
 @media (max-width:420px){.mc-t{font-size:14.5px}.mc-sc{font-size:20px;min-width:64px;padding:4px 10px}}
+.mtable.rk{border-collapse:separate;border-spacing:0 6px;background:none;border:none;border-radius:0}
+.mtable.rk th{background:none;color:#6b7690;font-size:13px;padding:2px 12px;border:none}
+.mtable.rk td{background:var(--card);border:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 12px;font-weight:700}
+.mtable.rk td:first-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0;width:44px;text-align:center;color:var(--gold-d)}
+.mtable.rk td:last-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;background:var(--gold-bg);color:var(--navy);font-weight:900;font-size:17px;text-align:center;width:64px}
+.mtable.rk tr:nth-child(2) td:first-child,.mtable.rk tr:nth-child(3) td:first-child,.mtable.rk tr:nth-child(4) td:first-child{background:var(--gold);color:#3a2500;font-weight:900}
+.mtable.rk tr:nth-child(n+5) td:first-child{color:#6b7690}
