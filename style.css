@@ -341,7 +341,7 @@ section{margin:40px 0}
 @media(min-width:900px){
  .hd-top{padding:12px 20px}
  .hd-logo img{height:92px}
- .hd-wx{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.08);padding:8px 14px;border-radius:999px}
+ .hd-wx{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.08);padding:8px 14px;border-radius:999px}
  .hd-date{display:inline;font-size:14px;color:#dfe6f5}
  .hd-sd,.hd-fb{display:grid}
  .hd-sm,.hd-bm{display:none}
