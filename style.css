@@ -539,3 +539,8 @@ section{margin:40px 0}
 .tsl-dots button.on{background:var(--gold);width:26px;border-radius:6px}
 .mtable.rk td.g:first-child{background:var(--gold)!important;color:#3a2500!important;font-weight:900}
 .mtable.rk tr td:first-child:not(.g){background:var(--card)!important;color:#6b7690!important}
+.pt-home{max-width:100%}
+.pt-home a.pt-link{display:block;color:inherit;text-decoration:none;overflow-x:auto;max-width:100%}
+.pt-home .mtable td,.pt-home .mtable th{white-space:nowrap;text-align:center;padding:8px 4px;font-size:13.5px}
+.pt-home .mtable td:first-child,.pt-home .mtable th:first-child{text-align:right;font-weight:800;color:var(--navy)}
+@media(max-width:430px){.pt-home .mtable td,.pt-home .mtable th{padding:8px 1px;font-size:11.5px}.pt-home .mtable td:first-child,.pt-home .mtable th:first-child{font-size:12px}}
