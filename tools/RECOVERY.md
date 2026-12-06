@@ -1,0 +1,113 @@
+# أدوات نشر «الشارع عارف» — نسخة استعادة
+
+آخر تحديث: الأحد 6 ديسمبر 2026، 3:57 م (توقيت القاهرة)
+
+## الغرض
+البيئة اللي بشتغل فيها بتتصفّر من غير إنذار، وبتضيع الملفات المحلية (/tmp والاسكربتات).
+الملفات دي هي الأدوات اللي بنيت بها الموقع، محفوظة في مكان خاص (مش المستودع العام) عشان
+أقدر أرجّعها في دقايق بعد أي تصفير.
+
+## مكان النسخة الرسمي (قرار محمود، 6 ديسمبر 2026)
+النسخة الرسمية = **مسودة في جيميل mahkjdjx@gmail.com**، مش مبعوتة ولا هتتبعت.
+- العنوان: نسخة احتياطية — أدوات نشر «الشارع عارف» (الأحد 6 ديسمبر 2026)
+- draft id: r6071370385794443987
+- المرفق: share3aref-tools-YYYYMMDD.zip
+
+مفيش استخدام لجوجل درايف في الحفظ.
+
+**قاعدة إلزامية:** أي تعديل على أي أداة من الأدوات → حدّث RECOVERY.md (والبصمات تحت)،
+أعد ضغط النسخة، وحدّث مرفق المسودة (`tools gmail update-draft`) في نفس اليوم. النسخة
+القديمة على المسودة تعتبر بايظة لو مش محدّثة.
+
+### الاستعادة من المسودة
+1. `tools gmail list-drafts --json` — هات المسودة بالعنوان/id.
+2. `tools gmail get-draft --draft-id <id> --json` — خد `message_id` و`part_id` بتاع المرفق.
+3. `tools gmail download-attachment --message-id <mid> --part-id <pid>` — بينزّل الـzip في /downloads.
+4. فك الضغط وانسخ الأدوات:
+   ```
+   unzip -o /downloads/share3aref-tools-YYYYMMDD.zip -d /tmp/restore
+   mkdir -p /home/sandbox/site/tools && cp /tmp/restore/share3aref-tools/*.py /home/sandbox/site/tools/
+   ```
+5. طابق البصمات تحت، وبعدين كمّل خطوات الاستعادة (استنساخ المستودع + التوكن).
+
+## الموقع والمستودع
+- الموقع: https://alshare3aref.github.io
+- المستودع: alshare3aref/alshare3aref.github.io (عام)
+- حساب النشر: alshare3aref
+
+## الملفات في النسخة دي
+| ملف | سطور | وظيفته |
+|---|---|---|
+| archive.py | 53 | يبني tools/stories.json من news/*.html (فهرس دائم لفحص التكرار) |
+| dup.py | 70 | فحص التكرار على stories.json |
+| publish.py | 203 | ينشر خبر من ملف spec.json (صفحة + الرئيسية + app.js + sitemap + كارت قسم) |
+| board.py | 176 | يقرأ ويعدّل كروت المباريات في matches.html و matches_live.json |
+| stories.json | — | فهرس 625 خبر منشور (يتعاد بناؤه بـ archive.py، موجود للسرعة) |
+| RECOVERY.md | — | الملف ده |
+
+بصمات SHA-256 (تحقق بعد الاستعادة):
+```
+e635b0fe1fbe57c99f5946b9a4a9a0954fbee8cacaa99b3f6bbb4f31be6a713c  archive.py
+65994db794f07a1ef48d32c2441df8712cc97c20bf0578b73aa2d39a7cb1b6da  dup.py
+80d3ec95787667d51139f7e764526b79679929a21793b22cd5caaf881b6d862d  publish.py
+e4e693ed1a158286dc977e62e771753b7daa63aa194073da45bbbb7a53cff71f  board.py
+22ab0674c9c906a68c830aae5f8d86c089a554f83af8c3fcf130b320e40fb768  stories.json
+```
+
+## خطوات الاستعادة بعد تصفير البيئة
+1. رجّع الأدوات من المسودة (فوق).
+2. استنسخ المستودع:
+   ```
+   git clone https://github.com/alshare3aref/alshare3aref.github.io.git /home/sandbox/site
+   ```
+3. رجّع التوكن من الـvault — الطريقة المجرَّبة (محمود وافق على الوصول من الـsandbox، «Always allow»،
+   الأحد 6 ديسمبر 2026، 3:55 م):
+   ```
+   tools vault write-file --key password --name "GitHub token - نشر الشارع عارف (fine-grained)" --return-channel whatsapp
+   ```
+   بيرجّع مسار الملف مباشرة: `/home/sandbox/.vault/github-token-fine-grained-3f82b1/password`
+   (صلاحيات 0600). اقرأه جوه الأمر اللي محتاجه، مثال:
+   ```
+   TOK=$(cat /home/sandbox/.vault/github-token-fine-grained-3f82b1/password)
+   ```
+   لو المسار اتغيّر بعد تصفير، خد المسار من ناتج الأمر نفسه، ومتطبعش القيمة.
+   لو الأمر رجع `sandbox_not_allowed`: بلّغ الأب بالـ`approval_url` زي ما هو، ولو رجع مرفوض تاني
+   اعمل توكن جديد على نفس المستودع (أذن بده الأب في 6 ديسمبر 2026).
+   **ممنوع** التوكن يتحفظ في أي ملف داخل المستودع أو يتبعت في أي رسالة.
+4. تحقق:
+   ```
+   cd /home/sandbox/site && python3 tools/dup.py "اختبار" --last 3 && python3 tools/board.py check
+   ```
+   لازم dup.py يطبع أقرب عناوين من غير أخطاء، وboard.py يطبع `check: OK`.
+5. الدفع (بعد موافقة النشر بس):
+   ```
+   git add -A && git commit -m "..." && git push https://x-access-token:$(cat /tmp/pat.txt)@github.com/alshare3aref/alshare3aref.github.io.git HEAD:main
+   ```
+
+## أوامر الأدوات
+- `python3 tools/archive.py` — يعيد بناء stories.json من الصفحات المنشورة.
+- `python3 tools/dup.py "عنوان أو فكرة" --last 40` — أقرب العناوين المنشورة (إلزامي قبل أي نشر).
+- `python3 tools/publish.py spec.json` — نشر خبر واحد من spec.
+  مفاتيح إلزامية في الـspec: `slug, title, lead, paras, published, source_text, source_url, img, badge, related`.
+  مفاتيح اختيارية: `date_text, desc, img_alt, img_caption, img_credit, read_text, crumb_label, crumb_href,
+  news_cat, news_js, home, home_section, home_section_tg, cat_page, template, card_src, badge_class`.
+  `home_section` تكون `egypt` أو `world`. `related` مصفوفة روابط قصص داخلية.
+- `python3 tools/board.py status` — كل كروت المباريات وحالتها.
+- `python3 tools/board.py check` — تطابق matches.html مع matches_live.json.
+- `python3 tools/board.py set --id ID --status live|final --score "2-1" --min 63 --phase "الشوط الثاني" --asof 2026-12-06T19:30:00+02:00 --note "هدف 30"`
+  يعدّل الكارت في الصفحة وفي ملف اللايف اللي بيقرأه live.js كل 30 ثانية.
+
+## إجراء مجلس المباريات (مفيش board.py قديم، ده البديل)
+- الكروت في `matches.html` (أقسام: القادمة / النتائج)، والملف اللي بيحدّث نفسه `matches_live.json`.
+- النتيجة النهائية تحتاج مصدرين، وممنوع اختراع دقايق أو هدافين.
+- بعد أي تعديل: `python3 tools/board.py check` ثم دفع.
+
+## قواعد إلزامية
+1. **مفيش نشر من غير موافقة محمود لكل بند/دفعة.** التجهيز والمراجعة مش نشر.
+2. ممنوع أي توكن أو مسودة أو قائمة مرشحين غير منشورة في المستودع العام.
+3. العناوين على واجهة الموقع بتاريخ مطلق (زي «الأحد 6 ديسمبر»)، مش «غدًا» ولا «اليوم».
+   العناوين المنشورة قديمًا متتعدلش.
+4. الخبر المنشور ميتنشرش تاني؛ التطور يتدمج أو يتكتب `(تحديث)`.
+5. الطقس يستشهد بهيئة الأرصاد الجوية بس، وصفحات الرياضة من غير أسماء مواقع تانية أو صور أشخاص.
+6. صور الكروت لازم تكون ملفات موجودة فعلاً ومطابقة لتاريخ الخبر (افحص 404 بعد النشر).
+7. فيسبوك موقوف لحد ما محمود يوافق على الكارت.
