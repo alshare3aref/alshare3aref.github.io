@@ -1,6 +1,6 @@
 (function(){
 var CAP={'1H':45,'2H':90,'ET1':105,'ET2':120};
-function fmt(c,sc){var s=sc.split('-');return s[1]+'-'+s[0];}
+function fmt(c,sc){return sc;}
 function tick(){
   document.querySelectorAll('.mc.live').forEach(function(c){
     var el=c.querySelector('.mc-min'); if(!el) return;
