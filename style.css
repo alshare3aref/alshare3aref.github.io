@@ -549,3 +549,12 @@ section{margin:40px 0}
 .qnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .qnav a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:800;font-size:14.5px;color:var(--navy);text-decoration:none}
 .qnav a:hover{border-color:var(--gold);color:var(--gold-d)}
+
+/* rates box (homepage sidebar) */
+.rates .rt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.rates .rt:last-of-type{border-bottom:0}
+.rates .rt b{color:var(--navy);font-weight:800;font-size:14px}
+.rates .rt span{color:#3f4d6b;font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap}
+.rates .rt i{font-style:normal;color:#8a95ad;font-size:11px;font-weight:400}
+.rates .rt-src{display:block;padding:9px 16px 13px;font-size:11px;color:#7c879f;line-height:1.75;border-top:1px solid var(--line)}
+.rates .rt-src a{color:var(--navy);font-weight:800}
