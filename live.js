@@ -39,5 +39,5 @@ function wx(){fetch('/weather.json?t='+Date.now(),{cache:'no-store'}).then(funct
   document.querySelectorAll('.wxh-t,.wxc-s').forEach(function(e){e.textContent=j.temp_main;});
   document.querySelectorAll('.wxc-t,.wx-title').forEach(function(e){e.textContent=j.title;});
 }).catch(function(){});}
-tick();setInterval(tick,1000);setInterval(refresh,30000);setInterval(wx,60000);
+tick();setInterval(tick,1000);setInterval(refresh,30000);wx();setInterval(wx,60000);
 })();
