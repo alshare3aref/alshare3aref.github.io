@@ -8,7 +8,31 @@ document.querySelectorAll('[data-act=menu]').forEach(function(b){b.addEventListe
 document.querySelectorAll('[data-act=search]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var o=!sp.classList.contains('open');closeAll();if(o){sp.classList.add('open');q.focus()}})});
 document.addEventListener('click',function(e){if(hd&&!hd.contains(e.target))closeAll()});
 function nz(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}
-if(q)q.addEventListener('input',function(){var v=nz(q.value.trim());res.innerHTML='';if(v.length<2)return;var n=0;NEWS.forEach(function(x){if(n<8&&nz(x.t).indexOf(v)>-1){n++;var li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');a.href=x.u;a.textContent=x.t;s.textContent=x.c;li.appendChild(s);li.appendChild(a);res.appendChild(li)}});if(!n){var li=document.createElement('li');li.className='none';li.textContent='لا نتائج مطابقة';res.appendChild(li)}});
+// Keep score digits in their written order inside RTL headlines.
+var scoreNumber=/(^|[^0-9٠-٩۰-۹:/\.])([0-9٠-٩۰-۹]{1,3}[ \u00a0]*[-–−][ \u00a0]*[0-9٠-٩۰-۹]{1,3})(?![0-9٠-٩۰-۹:/\.])/g;
+var footballTitle=/(?:يفوز|فاز|يهزم|يكتسح|فوز|تعادل|يتعادل|يخسر|تخسر|خسارة|ينتصر|يكتفي|مباراة|الدوري|ديربي|روشن|المنتخب|ركلات الترجيح|الدقيقة|الكونفدرالية|المباراة|أهداف)/;
+var scoreTitleText=new Set(NEWS.filter(function(n){return /^(?:كورة|رياضة|رياضة عالمية|رياضة محلية)$/.test(n.c)}).map(function(n){return n.t}));
+function isolateHeadlineScores(el,force){
+  var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[], node;
+  while((node=walker.nextNode()))if(!node.parentElement.closest('bdi,[dir="ltr"]'))nodes.push(node);
+  nodes.forEach(function(txt){
+    var s=txt.nodeValue, f=document.createDocumentFragment(), at=0, m, re=new RegExp(scoreNumber.source,'g');
+    while((m=re.exec(s))){
+      var start=m.index+m[1].length, before=s.slice(0,start), after=s.slice(start+m[2].length);
+      if(/\d{1,2}\s*$/.test(before)&&/(?:ديسمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر)/.test(after.slice(0,15)))continue;
+      if(/^\s*(?:ديسمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ساعة|كيلو|جنيه|درجة)/.test(after))continue;
+      var seg=s.slice(s.lastIndexOf('•',start)+1,s.indexOf('•',start)<0?s.length:s.indexOf('•',start));
+      if(!force&&!footballTitle.test(seg)&&!scoreTitleText.has(seg.trim()))continue;
+      f.append(document.createTextNode(s.slice(at,start)));
+      var b=document.createElement('bdi');b.dir='ltr';b.className='headline-score';b.style.whiteSpace='nowrap';b.textContent=m[2];f.append(b);at=start+m[2].length;
+    }
+    if(at){f.append(document.createTextNode(s.slice(at)));txt.replaceWith(f)}
+  });
+}
+var titleOnSportsPage=/\/(?:sports|matches)\.html$/.test(location.pathname);
+document.querySelectorAll('h1,h2,h3,h4,.lt-t b,.hc-cap strong,.imp b,.ticker-track .m').forEach(function(el){isolateHeadlineScores(el,scoreTitleText.has(el.textContent.trim())||(titleOnSportsPage&&!el.matches('.ticker-track .m')))});
+
+if(q)q.addEventListener('input',function(){var v=nz(q.value.trim());res.innerHTML='';if(v.length<2)return;var n=0;NEWS.forEach(function(x){if(n<8&&nz(x.t).indexOf(v)>-1){n++;var li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');a.href=x.u;a.textContent=x.t;isolateHeadlineScores(a,scoreTitleText.has(x.t));s.textContent=x.c;li.appendChild(s);li.appendChild(a);res.appendChild(li)}});if(!n){var li=document.createElement('li');li.className='none';li.textContent='لا نتائج مطابقة';res.appendChild(li)}});
 function ago(){document.querySelectorAll('[data-t]').forEach(function(el){var m=Math.round((Date.now()-new Date(el.getAttribute('data-t')).getTime())/60000);if(isNaN(m))return;var t;if(m<2)t='الآن';else if(m<60)t='منذ '+m+' دقيقة';else if(m<120)t='منذ ساعة';else if(m<180)t='منذ ساعتين';else if(m<1440)t='منذ '+Math.floor(m/60)+' ساعات';else t=el.getAttribute('data-d')||'';if(t)el.textContent=t})}
 ago();setInterval(ago,60000);
 var tb=$('#tbTime');
