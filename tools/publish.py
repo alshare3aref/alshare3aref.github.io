@@ -198,6 +198,21 @@ def main():
     write(p, s2)
     print("sitemap line added")
 
+    # keep archive index, homepage grids and section pages in step with every publish
+    import subprocess
+    share = "/home/sandbox/share3aref"
+    chain = [os.path.join(root, "tools", "archive.py"),
+             os.path.join(share, "rebuild_sections.py"),
+             os.path.join(share, "section_pages.py"),
+             os.path.join(share, "news_index.py")]
+    for script in chain:
+        if not os.path.exists(script):
+            print("WARN: missing", script)
+            continue
+        r = subprocess.run([sys.executable, script], cwd=root, capture_output=True, text=True)
+        out = (r.stdout or "").strip().replace("\n", " | ")
+        print(("OK   " if r.returncode == 0 else "FAIL ") + os.path.basename(script) + (": " + out if out else ""))
+
 
 if __name__ == "__main__":
     main()
