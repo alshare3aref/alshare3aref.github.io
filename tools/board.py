@@ -126,7 +126,9 @@ def cmd_set(opts):
     new = re.sub(r'data-asof="[^"]*"', 'data-asof="%s"' % entry.get("asof", ""), new, count=1)
     new = re.sub(r'class="mc [^"]*"', 'class="mc %s"' % status, new, count=1)
     if status in STATUS_TEXT:
-        new = re.sub(r'(<span class="mc-st[^"]*">)[^<]*(</span>)', r'\g<1>%s\g<2>' % STATUS_TEXT[status], new, count=1)
+        cls = {'live': 'live', 'final': 'fin', 'up': 'up'}.get(status, 'up')
+        new = re.sub(r'<span class="mc-st[^"]*">[^<]*</span>',
+                     '<span class="mc-st %s">%s</span>' % (cls, STATUS_TEXT[status]), new, count=1)
     score = entry.get("score", "")
     if score:
         if 'class="mc-sc"' in new:
@@ -143,6 +145,9 @@ def cmd_set(opts):
         else:
             new = new.replace("</div></div>", '</div><div class="mc-note"><span class="mc-extra">%s</span></div></div>' % note, 1)
     page = page[:blk[0]] + new + page[blk[1]:]
+    if opts.get("updated"):
+        page = re.sub(r'(<p class="updated">)[^<]*(</p>)',
+                      lambda m: m.group(1) + 'آخر تحديث: ' + opts["updated"] + m.group(2), page, count=1)
     open(HTML, "w", encoding="utf-8").write(page)
     print("updated", mid, "->", status, score, entry.get("min", ""), entry.get("asof_txt", ""))
     return 0
