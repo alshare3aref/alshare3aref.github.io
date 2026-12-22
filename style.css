@@ -567,3 +567,9 @@ section{margin:40px 0}
 .rates .rt i{font-style:normal;color:#8a95ad;font-size:11px;font-weight:400}
 .rates .rt-src{display:block;padding:9px 16px 13px;font-size:11px;color:#7c879f;line-height:1.75;border-top:1px solid var(--line)}
 .rates .rt-src a{color:var(--navy);font-weight:800}
+
+/* 22 Dec 2026: سطر مصدر/تاريخ أسعار العملات أوضح على الموبايل (بطلب main) */
+@media(max-width:700px){
+  .rates .rt-src{font-size:13px;line-height:1.9;padding:10px 14px 14px}
+  .rates .rt-src b{display:block;font-size:13.5px;margin-top:7px;line-height:1.7}
+}
