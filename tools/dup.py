@@ -23,6 +23,26 @@ def toks(s):
     return {w for w in s.split() if len(w) > 2 and w not in STOP}
 
 
+def load_stories(path=None):
+    return json.load(open(path or ST, encoding="utf-8"))
+
+
+def score(qtext, stories, top=6):
+    """Return (query_tokens, [(score, cov, story), ...]) for a free-text query."""
+    qt = toks(qtext)
+    scored = []
+    for s in stories:
+        st = toks(s["title"]) | toks(s.get("lead", ""))
+        if not st:
+            continue
+        inter = qt & st
+        j = len(inter) / max(1, len(qt | st))
+        cov = len(inter) / max(1, len(qt))
+        scored.append((max(j, cov * 0.9), cov, s))
+    scored.sort(key=lambda t: -t[0])
+    return qt, scored[:top]
+
+
 def main():
     args = sys.argv[1:]
     last = 0

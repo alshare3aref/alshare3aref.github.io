@@ -22,6 +22,54 @@ ROOT = "/home/sandbox/site"
 TPL = "news/alexandria-schools-suspension-extended-sunday-6-december.html"
 SITE = "https://alshare3aref.github.io"
 
+# --- DUP GATE ---------------------------------------------------------------
+# Hard gate: publish.py refuses to write a page whose title/lead is too close to
+# an already published story, unless the caller passes
+#   --override-dup "<why this is a different event: date / area / cause / action>"
+# Threshold 0.5 = owner rule (30 Dec 2026): above that it must be an update on
+# the original page, not a new story.
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import dup as dupmod  # noqa: E402
+
+DUP_THRESHOLD = 0.5
+OVERRIDE_LOG = "/home/sandbox/share3aref/dup-overrides.log"
+MIN_OVERRIDE_REASON = 12
+
+
+def dup_gate(spec, override_reason):
+    """Refuse publishing a near-duplicate. Exits(2) unless an override reason is given."""
+    stories = dupmod.load_stories(os.path.join(HERE, "stories.json"))
+    q = (spec.get("title", "") + " " + spec.get("lead", "")).strip()
+    _, top = dupmod.score(q, stories, 5)
+    best = top[0][0] if top else 0.0
+    print(f"DUP_GATE best={best:.2f} threshold={DUP_THRESHOLD}")
+    for sc, cov, st in top:
+        if sc < 0.12:
+            break
+        print(f"   {sc:.2f} | {st.get('published','')[:10]} | {st['slug']}")
+        print(f"        {st['title']}")
+    if best <= DUP_THRESHOLD:
+        return
+    if not override_reason:
+        print("DUP_GATE REFUSED: similarity %.2f > %.2f. This is an update on the existing page, not a new story." % (best, DUP_THRESHOLD))
+        print("DUP_GATE If it really is a different event, re-run with --override-dup \"<date/area/cause/action that differ>\".")
+        sys.exit(2)
+    reason = override_reason.strip()
+    if len(reason) < MIN_OVERRIDE_REASON:
+        print("DUP_GATE REFUSED: --override-dup reason too short (%d chars, min %d)." % (len(reason), MIN_OVERRIDE_REASON))
+        sys.exit(2)
+    print("DUP_GATE OVERRIDE accepted: %s" % reason)
+    try:
+        import datetime
+        with open(OVERRIDE_LOG, "a", encoding="utf-8") as fh:
+            fh.write("%s | %s | %.2f | %s | %s\n" % (
+                datetime.datetime.now().isoformat(timespec="seconds"), spec.get("slug", ""), best,
+                top[0][2]["slug"] if top else "", reason))
+    except Exception as exc:  # never block publishing on a log failure
+        print("DUP_GATE warn: could not write override log:", exc)
+
 
 def read(p):
     return open(p, encoding="utf-8").read()
@@ -53,9 +101,19 @@ def main():
     spec_path = sys.argv[1]
     spec = json.load(open(spec_path, encoding="utf-8"))
     root = ROOT
+    override_reason = None
+    check_only = False
     for i, a in enumerate(sys.argv):
         if a == "--root":
             root = sys.argv[i + 1]
+        elif a == "--override-dup":
+            override_reason = sys.argv[i + 1] if i + 1 < len(sys.argv) else ""
+        elif a == "--check-only":
+            check_only = True
+    dup_gate(spec, override_reason)
+    if check_only:
+        print("DUP_GATE check-only: nothing written")
+        return
     tpl = spec.get("template", TPL)
     slug = spec["slug"]
     url = f"{SITE}/news/{slug}.html"
