@@ -43,6 +43,7 @@
 | publish.py | 203 | ينشر خبر من ملف spec.json (صفحة + الرئيسية + app.js + sitemap + كارت قسم) |
 | board.py | 176 | يقرأ ويعدّل كروت المباريات في matches.html و matches_live.json |
 | stories.json | — | فهرس 625 خبر منشور (يتعاد بناؤه بـ archive.py، موجود للسرعة) |
+| linkcheck.py | 47 | يفحص كل روابط /news في الصفحات الرئيسية وapp.js قبل البوش ويوقف لو فيه رابط ميت |
 | RECOVERY.md | — | الملف ده |
 
 بصمات SHA-256 (تحقق بعد الاستعادة):
@@ -51,6 +52,7 @@ e635b0fe1fbe57c99f5946b9a4a9a0954fbee8cacaa99b3f6bbb4f31be6a713c  archive.py
 65994db794f07a1ef48d32c2441df8712cc97c20bf0578b73aa2d39a7cb1b6da  dup.py
 80d3ec95787667d51139f7e764526b79679929a21793b22cd5caaf881b6d862d  publish.py
 e4e693ed1a158286dc977e62e771753b7daa63aa194073da45bbbb7a53cff71f  board.py
+2ee0c1d65f2416e74abbe5bc36283a6b982c26c35428b7a6fe67fd7b6b6d7ef4  linkcheck.py
 22ab0674c9c906a68c830aae5f8d86c089a554f83af8c3fcf130b320e40fb768  stories.json
 ```
 
@@ -167,3 +169,9 @@ e4e693ed1a158286dc977e62e771753b7daa63aa194073da45bbbb7a53cff71f  board.py
 - **تغيير مساعد**: `tools/dup.py` فيه دلوقتي `load_stories()` و `score(qtext, stories, top)`، و`main()` بيستخدمهم — نفس مخرجات سطر الأوامر زي الأول.
 - **للرجوع**: احذف بلوك `# --- DUP GATE ---` ودالة `dup_gate` واستدعاءها من `main()` في publish.py؛ dup.py هيفضل شغال عادي بالدوال الجديدة.
 - **اتجرب**: عنوان مكرر (تشابه 0.77) اترفض من غير override وملف مامتش كتب، ونفس العنوان مع override + `--check-only` عدّى، وسبب قصير (4 حروف) اترفض، وعنوان جديد (0.33) عدّى.
+
+## 31 ديسمبر 2026 — linkcheck.py: حاجز الروابط الميتة قبل البوش (بتوجيه main)
+- **المشكلة**: حاجز dup رفض نشر حادث الفيوم (تشابه 0.52)، لكن سكربت الدورة كمّل وبنى التاكر والكاروسيل بالعنوان، فالرئيسية شاورت على صفحة 404 لمدة دقيقة تقريبًا (commit be4b8ab1، اتصلح في 3b31e978).
+- **الحل**: `tools/linkcheck.py` بيقرأ index.html وapp.js وmatches.html وnews.html وصفحات الأقسام، ويستخرج كل `/news/<slug>.html`، ويتأكد إن الملف موجود في `news/`. لو فيه رابط ميت: يطبع `LINKCHECK FAILED` + اسم الملف والرابط ويخرج بكود 1 (يعني متكوميتش ومتبعتش).
+- **الترتيب الجديد للدورة**: publish.py (والتأكد إن ملف الصفحة موجود) → تاكر → كاروسيل → datelabels → sitemap_fix → news_index → **linkcheck.py** → commit → push → تحقق live 200.
+- **للرجوع**: احذف `tools/linkcheck.py` وشيل سطره من الجدول والبصمات.
