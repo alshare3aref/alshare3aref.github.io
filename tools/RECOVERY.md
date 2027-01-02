@@ -175,3 +175,10 @@ e4e693ed1a158286dc977e62e771753b7daa63aa194073da45bbbb7a53cff71f  board.py
 - **الحل**: `tools/linkcheck.py` بيقرأ index.html وapp.js وmatches.html وnews.html وصفحات الأقسام، ويستخرج كل `/news/<slug>.html`، ويتأكد إن الملف موجود في `news/`. لو فيه رابط ميت: يطبع `LINKCHECK FAILED` + اسم الملف والرابط ويخرج بكود 1 (يعني متكوميتش ومتبعتش).
 - **الترتيب الجديد للدورة**: publish.py (والتأكد إن ملف الصفحة موجود) → تاكر → كاروسيل → datelabels → sitemap_fix → news_index → **linkcheck.py** → commit → push → تحقق live 200.
 - **للرجوع**: احذف `tools/linkcheck.py` وشيل سطره من الجدول والبصمات.
+
+## 2 يناير 2027 — wx_header.py: إصلاح سنة for_label (باج)
+- **المشكلة**: `wx_header.py` كان بيحط سنة 2026 ثابتة في `for_label` وفي الـstamp الافتراضي (`'%s 2026' % a.day`). النتيجة: كارت الطقس في الرئيسية طبع «توقعات السبت 2 يناير 2026» النهاردة، و`weather.json` بقى فيه for_label بسنة غلط.
+- **الحل**: السنة بقت بتتحسب من تاريخ اليوم بتوقيت القاهرة (`datetime.now(+02:00).year`) في الاتنين (for_label + الـstamp الافتراضي)، و`import datetime` اتضاف. لو `--for-label` أو `--stamp` اتبعتوا صريح، بيتستخدموا زي الأول.
+- **الملف الأصلي**: /home/sandbox/share3aref/wx_header.py (مش جوه tools/). نسخة ما قبل التعديل: /tmp/wx_header.bak.py (مؤقت).
+- **اتجرب**: تشغيل من غير `--for-label` طلع «السبت 2 يناير 2027» صح في weather.json وفي كارت الرئيسية.
+- **للرجوع**: رجّع السطرين لـ`'%s 2026'` وشيل `datetime` من الاستيراد.
